@@ -140,6 +140,23 @@ class SummaryRepository:
             .all()
         )
 
+    def for_resident_between(
+        self,
+        resident_id: str,
+        since: date,
+        until: date,
+    ) -> list[DailySleepSummary]:
+        return (
+            self.db.query(DailySleepSummary)
+            .filter(
+                DailySleepSummary.resident_id == resident_id,
+                DailySleepSummary.date >= since,
+                DailySleepSummary.date <= until,
+            )
+            .order_by(DailySleepSummary.date)
+            .all()
+        )
+
     def get_by_date(self, resident_id: str, target_date: date) -> DailySleepSummary | None:
         return (
             self.db.query(DailySleepSummary)

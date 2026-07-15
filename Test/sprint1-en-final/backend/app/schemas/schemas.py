@@ -108,6 +108,7 @@ class BaselineComparison(BaseModel):
     heart_rate_baseline_high: float | None = None
     breathing_rate_baseline_low: float | None = None
     breathing_rate_baseline_high: float | None = None
+    avg_longest_out_of_bed_30d: float | None = None
 
 
 class DashboardResponse(BaseModel):

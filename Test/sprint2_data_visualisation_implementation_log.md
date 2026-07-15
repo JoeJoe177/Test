@@ -16,6 +16,8 @@ Files updated:
 - `sprint1-en-final/backend/app/schemas/schemas.py`
 - `sprint1-en-final/backend/app/services/resident_services.py`
 - `sprint1-en-final/backend/app/services/baseline_service.py`
+- `sprint1-en-final/backend/app/services/report_service.py`
+- `sprint1-en-final/backend/app/repositories/repositories.py`
 
 Implemented:
 
@@ -28,6 +30,10 @@ Implemented:
   - This is required because the provided JLSP01 dataset is historical May/June 2026 data. Using the machine's current time would return empty timeline/chart data.
 - Baseline calculation now accepts an optional `as_of_date`.
   - Dashboard baseline comparisons can now be computed relative to the latest sleep-summary date rather than today's date.
+- Prediction and report baseline lookups now also use the latest/selected historical data date.
+  - This prevents empty event windows and missing baselines when demonstrating the May/June 2026 JLSP01 dataset on a later machine date.
+- Weekly report and baseline windows now cap the end date at the selected/latest data date instead of including later rows.
+- `DashboardResponse.baseline` now exposes `avg_longest_out_of_bed_30d` for dashboard comparison tables.
 
 ## Frontend Changes
 
@@ -37,6 +43,11 @@ Files updated:
 - `sprint1-en-final/frontend/src/components/SleepSummaryCards.tsx`
 - `sprint1-en-final/frontend/src/components/BedExitTimeline.tsx`
 - `sprint1-en-final/frontend/src/components/VitalSignCharts.tsx`
+- `sprint1-en-final/frontend/src/components/SleepCompositionChart.tsx`
+- `sprint1-en-final/frontend/src/components/BaselineComparisonPanel.tsx`
+- `sprint1-en-final/frontend/src/components/DataCoveragePanel.tsx`
+- `sprint1-en-final/frontend/src/pages/ResidentDashboardPage.tsx`
+- `sprint1-en-final/frontend/src/index.css`
 
 Implemented:
 
@@ -55,6 +66,9 @@ Implemented:
 - Bed-exit timeline was rewritten with a dynamic time axis based on actual bed-exit interval timestamps.
   - This avoids the previous fixed 22:00-06:00 axis hiding events that occur outside that range in the sample logs.
 - Vital-sign chart now shows an explicit no-data message instead of an empty chart when no vitals exist in the selected dashboard window.
+- Dashboard overview now includes a sleep-stage composition chart for awake/light/deep sleep minutes.
+- Dashboard overview now includes a selected-day vs 7-day/30-day baseline comparison table.
+- Dashboard overview now includes data coverage and confidence metrics for the current dashboard window.
 
 ## Data Import Path
 
@@ -102,4 +116,3 @@ cd frontend
 npm install
 npm run build
 ```
-

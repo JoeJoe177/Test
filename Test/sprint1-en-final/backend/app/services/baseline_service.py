@@ -12,11 +12,11 @@ class BaselineService:
 
     def compute(self, resident_id: str, as_of_date: date | None = None) -> dict:
         today = as_of_date or date.today()
-        summaries_7d = self.summary_repo.for_resident_since(
-            resident_id, today - timedelta(days=7)
+        summaries_7d = self.summary_repo.for_resident_between(
+            resident_id, today - timedelta(days=7), today
         )
-        summaries_30d = self.summary_repo.for_resident_since(
-            resident_id, today - timedelta(days=30)
+        summaries_30d = self.summary_repo.for_resident_between(
+            resident_id, today - timedelta(days=30), today
         )
 
         def avg(items, attr):

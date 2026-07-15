@@ -210,11 +210,15 @@ class PredictionService:
             raise HTTPException(status_code=404, detail="Resident not found")
 
         latest_event = self.event_repo.latest_for_resident(resident_id)
-        since = datetime.utcnow() - timedelta(hours=2)
+        anchor = latest_event.timestamp if latest_event else datetime.utcnow()
+        since = anchor - timedelta(hours=2)
         events = self.event_repo.recent_for_resident(resident_id, since)
         vitals = self.vital_repo.recent_for_resident(resident_id, since)
         summary = self.summary_repo.latest_for_resident(resident_id)
-        baseline = self.baseline_service.compute(resident_id)
+        baseline = self.baseline_service.compute(
+            resident_id,
+            as_of_date=summary.date if summary else None,
+        )
 
         result = self.engine.predict(
             latest_event=latest_event,

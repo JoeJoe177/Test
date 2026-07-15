@@ -6,6 +6,9 @@ import SleepSummaryCards from '../components/SleepSummaryCards';
 import BedExitTimeline from '../components/BedExitTimeline';
 import VitalSignCharts from '../components/VitalSignCharts';
 import PredictionPanel from '../components/PredictionPanel';
+import SleepCompositionChart from '../components/SleepCompositionChart';
+import BaselineComparisonPanel from '../components/BaselineComparisonPanel';
+import DataCoveragePanel from '../components/DataCoveragePanel';
 
 export default function ResidentDashboardPage() {
   const { id } = useParams<{ id: string }>();
@@ -23,8 +26,6 @@ export default function ResidentDashboardPage() {
   }, [id]);
 
   if (loading || !dashboard) return <p className="loading">Loading dashboard...</p>;
-
-  const bl = dashboard.baseline;
 
   return (
     <div>
@@ -56,42 +57,10 @@ export default function ResidentDashboardPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <StatusCard data={dashboard} />
           <SleepSummaryCards data={dashboard} />
+          <SleepCompositionChart data={dashboard} />
           <VitalSignCharts data={dashboard} />
-          {bl && (
-            <div className="card">
-              <h3 style={{ marginBottom: 12 }}>Historical Comparison</h3>
-              <div className="metric-grid">
-                <div className="metric-item">
-                  <div className="label">7-day avg sleep</div>
-                  <div className="value">{bl.avg_sleep_minutes_7d?.toFixed(0) ?? '-'} min</div>
-                </div>
-                <div className="metric-item">
-                  <div className="label">30-day avg sleep</div>
-                  <div className="value">{bl.avg_sleep_minutes_30d?.toFixed(0) ?? '-'} min</div>
-                </div>
-                <div className="metric-item">
-                  <div className="label">7-day avg efficiency</div>
-                  <div className="value">
-                    {bl.avg_efficiency_7d != null ? `${(bl.avg_efficiency_7d * 100).toFixed(0)}%` : '-'}
-                  </div>
-                </div>
-                <div className="metric-item">
-                  <div className="label">30-day avg efficiency</div>
-                  <div className="value">
-                    {bl.avg_efficiency_30d != null ? `${(bl.avg_efficiency_30d * 100).toFixed(0)}%` : '-'}
-                  </div>
-                </div>
-                <div className="metric-item">
-                  <div className="label">7-day bed exits</div>
-                  <div className="value">{bl.avg_bed_exit_count_7d?.toFixed(1) ?? '-'}</div>
-                </div>
-                <div className="metric-item">
-                  <div className="label">30-day bed exits</div>
-                  <div className="value">{bl.avg_bed_exit_count_30d?.toFixed(1) ?? '-'}</div>
-                </div>
-              </div>
-            </div>
-          )}
+          <BaselineComparisonPanel data={dashboard} />
+          <DataCoveragePanel data={dashboard} />
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>

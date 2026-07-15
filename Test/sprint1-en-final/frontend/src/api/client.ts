@@ -130,6 +130,7 @@ export interface DashboardData {
     heart_rate_baseline_high: number | null;
     breathing_rate_baseline_low: number | null;
     breathing_rate_baseline_high: number | null;
+    avg_longest_out_of_bed_30d: number | null;
   } | null;
   disclaimer: string;
 }

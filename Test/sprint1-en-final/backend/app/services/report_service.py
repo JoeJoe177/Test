@@ -39,8 +39,8 @@ class ReportService:
             )
 
         since = target_date - timedelta(days=6)
-        weekly_rows = self.summary_repo.for_resident_since(resident_id, since)
-        baseline = self.baseline_service.compute(resident_id)
+        weekly_rows = self.summary_repo.for_resident_between(resident_id, since, target_date)
+        baseline = self.baseline_service.compute(resident_id, as_of_date=target_date)
 
         weekly = [
             WeeklyTrendPoint(
